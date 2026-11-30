@@ -116,7 +116,7 @@ Every option:
     - a boolean field (usually a boolean calc) kept to `true`: `{"Recent": true}`
     - a string dimension kept to one or more values: `{"Region": ["East"]}`, `{"Region": ["East", "West"]}`
 
-    Anything else (one value, exclude, numbers, dates, ranges, top-N) is a `SpecError` until
+    Anything else (exclude, numbers, dates, ranges, top-N) is a `SpecError` until
     there's a Desktop reference for it.
 - A field is written `name` or `wrapper(name)`, e.g. `Region`, `sum(Sales)`, `yr(Order Date)`,
   `agg(Profit Ratio)`. The name is the raw column name or its caption (`SALES_AMT` or `Sales Amt`).
