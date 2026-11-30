@@ -70,15 +70,19 @@ All are defined, with where the file lives, at the top of `docs/FORMAT.md`. Most
      in the template's Review section.
    - Verify each blocking item yourself, fix it, push, wait for green CI, and re-review with a
      **new** fresh agent until approved.
-6. **The authoring agent squash-merges** once the latest fresh `pr-reviewer` verdict is
-   `VERDICT: APPROVE` on the PR's current head and CI is green on it. Any push after the approval
-   means a new review first.
-   - If the reviewer lists a **human check before merge** (e.g. the PR changes generated XML, so the
-     human opens the workbook in Tableau Desktop), wait until the human says it passed, record it as
-     an `OPEN-x` in the PR, then merge. Their report is the go-ahead; don't merge on a guess.
-   - Merge with `gh pr merge <n> --squash --delete-branch`, after checking `gh api user --jq .login`
-     prints `calreed-prof`. Never use `--admin` or skip a failing check.
-   - The human can still merge themselves, or say "hold" on any PR.
+6. **The authoring agent squash-merges** when all of these hold:
+   - the latest fresh `pr-reviewer` verdict is `VERDICT: APPROVE`, and no commit was pushed after
+     that comment (any later push means a new review first);
+   - `gh pr checks <n>` shows every check passing (nothing enforces this on GitHub's side);
+   - if the PR changes generated XML, **or** the reviewer lists a human check before merge: the
+     human has said, in their own words, that the check passed (for XML, that the generated
+     workbook opened in Tableau Desktop and looked right). Quote their words in a PR comment. Don't
+     merge on a guess or on silence.
+
+   Merge with `gh pr merge <n> --squash --delete-branch`, after checking `gh api user --jq .login`
+   prints `calreed-prof`. Never use `--admin`. Then record any Desktop open as an `OPEN-x` in
+   `docs/FORMAT.md` through the fast lane (step 0). The human can still merge themselves, or say
+   "hold" on any PR.
 
 ## Evidence rule (no guessing the file format)
 
