@@ -114,7 +114,7 @@ Every option:
     `"color": "Category"`, `"size": "sum(Profit)"`
   - `filters`: `field -> value`. Supported:
     - a boolean field (usually a boolean calc) kept to `true`: `{"Recent": true}`
-    - a string dimension kept to two or more values: `{"Region": ["East", "West"]}`
+    - a string dimension kept to one or more values: `{"Region": ["East"]}`, `{"Region": ["East", "West"]}`
 
     Anything else (one value, exclude, numbers, dates, ranges, top-N) is a `SpecError` until
     there's a Desktop reference for it.
@@ -174,7 +174,7 @@ or empty `datasources`, a missing `sheets`, a column without `type`, or a list g
 
 ## Known limitations (see ROADMAP.md)
 
-- Filters: boolean `true` and lists of 2+ string values only (no single values, exclude, ranges or top-N yet).
+- Filters: boolean `true` and lists of string values only (no exclude, ranges or top-N yet).
 - Legends: no legends for a date part on color or a dimension on size yet.
 - Layout: fixed px sizes or equal splits; one title (the dashboard name) and one line of text above
   the charts. No custom title text, multi-line or formatted text, or floating objects yet.

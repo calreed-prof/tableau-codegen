@@ -7,9 +7,10 @@ before changing the compiler.
 
 ## Current status (keep this short; history lives in `ROADMAP.md` → Done)
 
-- **Next: M1 Filters part 3** (see `ROADMAP.md`); each piece needs a Desktop reference first.
-- **Waiting on a Desktop reference** (the human builds these; see `references/README.md`):
-  - Single-value string filter (low priority): → `private/references/filters-single/desktop-saved.twb`.
+- **Next: M1 Filters part 3, the rest** (exclude, numeric/date ranges, top-N; see `ROADMAP.md`);
+  each piece needs a Desktop reference first. Single string values are done.
+- **Waiting on a Desktop reference:** none requested yet (the human builds these; see
+  `references/README.md`).
 - The human uses Tableau Desktop 2026.2.1 on macOS, Python 3.9, Snowflake with browser SSO.
 
 **Evidence keys** (REF-SF, REF-FILTERS, OPEN-M2, ...) appear across these docs. `REF-x` = a workbook

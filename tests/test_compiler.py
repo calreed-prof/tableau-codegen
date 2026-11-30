@@ -275,9 +275,9 @@ class SnowflakeTests(unittest.TestCase):
         self.assertFalse([z for z in db.iter("zone") if z.get("type-v2") == "filter"])
 
     def test_filter_errors(self):
-        for sheet_filters, msg in (({"Region": True}, "two or more"), ({"Recent": False}, "true"),
+        for sheet_filters, msg in (({"Region": True}, "one or more"), ({"Recent": False}, "true"),
                                    ({"Nope": True}, "Unknown field"), (["Recent"], "map"),
-                                   ({"Region": ["East"]}, "two or more"), ({"Region": "East"}, "two or more"),
+                                   ({"Region": []}, "one or more"), ({"Region": "East"}, "one or more"),
                                    ({"Region": ["E", "E"]}, "different"), ({"Region": ["a\"b", "c"]}, "contain"),
                                    ({"Region": ["", "c"]}, "empty"), ({"Region": ["a\\b", "c"]}, "contain"),
                                    ({"Sales Amt": [1, 2]}, "string dimension"),
@@ -310,6 +310,19 @@ class SnowflakeTests(unittest.TestCase):
                      "sheets": {"S": {"cols": "Region", "filters": {"Region": ["Company", "Division"]}}}},
                     EXAMPLE)
         self.assertIn('member="&quot;Company&quot;"', xml)  # Desktop writes member='&quot;Company&quot;'
+
+    # ---- M1 part 3: one string value, from REF-FILTERS-SINGLE (Desktop 2026.2.4, private)
+    def test_single_string_value_filter(self):
+        view = self.filtered(dash_filters=[], sheet_filters={"Region": ["Division"]}).find(
+            ".//worksheet/table/view")
+        f = view.find("filter")
+        U = "{http://www.tableausoftware.com/xml/user}"
+        (g,) = list(f)  # no union: one member groupfilter carrying the ui attributes
+        self.assertEqual(dict(g.attrib), {"function": "member", "level": "[none:REGION:nk]",
+                                          "member": '"Division"', U + "ui-domain": "database",
+                                          U + "ui-enumeration": "inclusive", U + "ui-marker": "enumerate"})
+        self.assertEqual(list(g), [])
+        self.assertEqual([c.text for c in view.find("slices")], [f.get("column")])
 
     def test_dashboard_controls_from_two_sources(self):
         sf2 = dict(SNOWFLAKE, snowflake=dict(SNOWFLAKE["snowflake"], table="OTHER"),

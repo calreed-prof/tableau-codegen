@@ -31,6 +31,7 @@ maintainer can open them; their facts are summarised here and in PRs.
 | **REF-SF** | Desktop 2026.2.1: two live Snowflake tables (with extracts), parameters, filters, LOD calcs. Predates the `desktop-saved.twb` naming | private: `private/references/snowflake-basic/Book1.twb` |
 | **REF-FILTERS** | Desktop 2026.2.1 save of our generated Snowflake example (`spec.twb` next to it) plus, added by hand: a boolean LOD calc (`{ FIXED : MAX([RUN_TIMESTAMP]) } = [RUN_TIMESTAMP]`), a filter keeping it to True, its dashboard control, a color legend (2026-11-10). **The original file is lost:** it was saved over on 2026-11-16 (a Level filter was added, and the boolean control was re-laid out to 70px). Facts citing REF-FILTERS were recorded from the original | private: `private/references/filters-legends/` (current file + a `spec.json` describing it) |
 | **REF-FILTERS-CAT** | Desktop 2026.2.1: REF-FILTERS plus a filter keeping the string dimension `LEVEL` to two values and its dashboard control, so the dashboard has controls from two data sources (2026-11-16) | private: `private/references/filters-categorical/` |
+| **REF-FILTERS-SINGLE** | Desktop **2026.2.4** (`source-build='2026.2.4 (20262.26.1022.1144)'`): our build of one Snowflake bar sheet filtered to two `LEVEL` values with its dashboard control, then by hand: Edit Filter, untick one value so only `Division` is kept (2026-11-30). Desktop also refreshed the table's metadata (a new `DIVISION` column, debug attributes); the spec doesn't claim those | private: `private/references/filters-single/` |
 | **REF-LAYOUT** | Desktop 2026.2.1: `examples/superstore-mini` built by us, then by hand: top row fixed to 456px, its first sheet to 609px wide, Show Title, a text box above the charts (2026-11-16). Cleaned; directory replaced | committed: `references/layout-basic/` |
 | **REF-PARAMS** | Desktop 2026.2.1: `examples/superstore-mini` built by us, then by hand: a string list parameter "Metric Choice" (`Sales`, `Profit`), a calc "Chosen Metric" (`IF [Metric Choice] = 'Sales' THEN [Sales] ELSE [Profit] END`) replacing `sum(Profit)` on Profit by Category, and the parameter's control on the dashboard (2026-11-16). Desktop also re-split the flexible grid by itself (the human dragged nothing). Cleaned; directory replaced | committed: `references/parameters-list/` |
 | **REF-EVEN-SPLIT** | Desktop 2026.2.1: our build of two sheets side by side on a 1200x800 dashboard, both flexible with equal stored widths. Desktop showed them unequal (sized by content); the human dragged the divider back to 50/50 and saved (2026-11-16). Desktop wrote the left sheet as fixed 584 (= 592px − 8) and the right as flexible. Cleaned; directory replaced | committed: `references/even-split/` |
@@ -130,12 +131,23 @@ move to an outer `union`; string members are written in double quotes (`&quot;` 
 </filter>
 ```
 
+Worksheet filter keeping a string dimension to **one** value (REF-FILTERS-SINGLE): the boolean
+shape, no `union`; one `member` groupfilter carrying the ui attributes. The dashboard control is
+unchanged (same zone as for several values):
+
+```xml
+<filter class='categorical' column='[federated.X].[none:LEVEL:nk]'>
+  <groupfilter function='member' level='[none:LEVEL:nk]' member='&quot;Division&quot;'
+               user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+</filter>
+```
+
 The filtered field also gets a `<column>` + `<column-instance>` in the sheet's dependencies.
 The compiler's output for both filters matches the references exactly (`tests/test_references.py`).
 
 | Unverified / not emitted | Notes |
 |---|---|
-| A single string value (probably one `member` groupfilter like the boolean case), `member='false'`, exclude lists, numeric/date members, empty values or values containing `"` or `\`, ranges, top-N, context filters | No reference yet: the spec rejects them. REF-SF has examples of some, but they're on parameter-driven fields |
+| `member='false'`, exclude lists, numeric/date members, empty values or values containing `"` or `\`, ranges, top-N, context filters | No reference yet: the spec rejects them. REF-SF has examples of some, but they're on parameter-driven fields |
 | Calc inputs that are themselves calcs: we list direct references only, not their inputs | REF-FILTERS's calcs only name database columns |
 | Desktop also wrote `<viewpoint><highlight><color-one-way><field>` (the filter field) in the sheet's window | Optional per OPEN-CSV/OPEN-SF; omitted |
 

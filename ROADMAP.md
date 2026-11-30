@@ -37,7 +37,8 @@ Each item ships as its own PR, backed by a Desktop-saved reference. Done = merge
   to `main`; the human's own docs pushes don't.
 
 ## Next (in order)
-- **M1 Filters (part 3):** single values, exclude, numeric/date ranges, top-N; each needs a reference.
+- **M1 Filters (part 3):** exclude, numeric/date ranges, top-N (single string values done); each
+  needs a reference.
 - **M4 Parameters (part 2):** number/date parameters, ranges, aliases, controls next to filter
   controls; each needs a reference.
 - **M5 Formatting:** number formats, axis ranges, sort order, mark labels.
