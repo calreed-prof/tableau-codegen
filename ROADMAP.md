@@ -44,6 +44,13 @@ Each item ships as its own PR, backed by a Desktop-saved reference. Done = merge
 - **M6 Spec v2:** YAML (or a small DSL) front end over the same compiler; JSON stays supported.
 - **M7 AI authoring:** plain English → spec via the Claude API, validated by the compiler's errors in
   a repair loop. The model only ever writes the spec, never XML.
+- **M8 Edit existing workbooks (calcs first):** `introspect` reads `.twbx` too, and a new `apply`
+  writes changed calc formulas back into an existing `.twb`/`.twbx`: every cached copy of the calc,
+  nothing else touched, everything it doesn't model left byte for byte. Not a rebuild (a spec round
+  trip would drop extracts, images and layout) and not a general XML editor (it only writes what the
+  spec already describes). Why: a real edit, removing a user from a row-level security calc in a
+  packaged workbook, was done by hand; Desktop opened the result. Other edits (filter values,
+  parameter lists) follow only when a real one needs them.
 
 ## Later (needs a reason before it moves up)
 - Extracts (`.hyper`) and packaged `.twbx`
