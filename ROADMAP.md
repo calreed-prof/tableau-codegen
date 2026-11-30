@@ -35,6 +35,7 @@ Each item ships as its own PR, backed by a Desktop-saved reference. Done = merge
   (Markdown outside `.claude/`/`.github/` only); everything else still goes through a reviewed PR.
 - **Process (PR #17):** AI agents need a quick `pr-reviewer` fast-lane verdict before pushing docs
   to `main`; the human's own docs pushes don't.
+- **M1 Filters (part 3a, PR #19):** a string dimension filter can keep a single value.
 
 ## Next (in order)
 - **M1 Filters (part 3):** exclude, numeric/date ranges, top-N (single string values done); each
