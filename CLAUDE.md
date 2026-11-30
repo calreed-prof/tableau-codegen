@@ -70,8 +70,15 @@ All are defined, with where the file lives, at the top of `docs/FORMAT.md`. Most
      in the template's Review section.
    - Verify each blocking item yourself, fix it, push, wait for green CI, and re-review with a
      **new** fresh agent until approved.
-6. **The human merges** (squash) after the approval *and* after confirming the generated workbook
-   opens in Tableau Desktop when the PR changes generated XML. AI agents do not merge.
+6. **The authoring agent squash-merges** once the latest fresh `pr-reviewer` verdict is
+   `VERDICT: APPROVE` on the PR's current head and CI is green on it. Any push after the approval
+   means a new review first.
+   - If the reviewer lists a **human check before merge** (e.g. the PR changes generated XML, so the
+     human opens the workbook in Tableau Desktop), wait until the human says it passed, record it as
+     an `OPEN-x` in the PR, then merge. Their report is the go-ahead; don't merge on a guess.
+   - Merge with `gh pr merge <n> --squash --delete-branch`, after checking `gh api user --jq .login`
+     prints `calreed-prof`. Never use `--admin` or skip a failing check.
+   - The human can still merge themselves, or say "hold" on any PR.
 
 ## Evidence rule (no guessing the file format)
 
