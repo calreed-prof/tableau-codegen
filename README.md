@@ -201,7 +201,9 @@ the rule itself is in `CLAUDE.md` → Evidence rule.
 See `CLAUDE.md` (rules and current status) and `ROADMAP.md` (scope). In short:
 1. Branch, then open a PR.
 2. An independent `pr-reviewer` agent posts its verdict as a PR comment.
-3. A human verifies the result in Desktop and merges.
+3. On approval and green CI, the authoring agent squash-merges. When the PR changes generated XML
+   (or the reviewer asks for a human check), it first waits for the human to confirm the workbook
+   opens in Desktop.
 
 Docs-only changes (Markdown outside `.claude/` and `.github/`) can skip this and go straight to
 `main` (the "fast lane"; limits in `CLAUDE.md`). AI agents get a quick reviewer verdict before pushing.
