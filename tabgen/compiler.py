@@ -469,7 +469,8 @@ def parse_field(s):
 def sheet_filters(sheet, spec, ds):
     """Validate a sheet's "filters" map; return [(field, column-instance name, members)].
     Backed by Desktop references: a boolean field kept to true (REF-FILTERS) and a string field kept
-    to a list of two or more values (REF-FILTERS-CAT). members are the XML member values."""
+    to a list of values: one (REF-FILTERS-SINGLE) or several (REF-FILTERS-CAT). members are the XML
+    member values."""
     filters = spec.get("filters", {})
     if not isinstance(filters, dict):
         raise SpecError(f"Sheet {sheet!r}: 'filters' must be a map of field -> value, "
@@ -483,11 +484,10 @@ def sheet_filters(sheet, spec, ds):
                                 f"(keeping false isn't supported yet)")
             members = ["true"]
         elif c["datatype"] == "string" and c["role"] == "dimension":
-            if (not isinstance(value, list) or len(value) < 2
+            if (not isinstance(value, list) or not value
                     or not all(isinstance(v, str) for v in value) or len(set(value)) != len(value)):
-                raise SpecError(f"Sheet {sheet!r}: filter on {field!r} must be a list of two or more "
-                                f"different values to keep, e.g. [\"East\", \"West\"] "
-                                f"(single values aren't supported yet)")
+                raise SpecError(f"Sheet {sheet!r}: filter on {field!r} must be a list of one or more "
+                                f"different values to keep, e.g. [\"East\"] or [\"East\", \"West\"]")
             if any(not v or '"' in v or "\\" in v for v in value):
                 raise SpecError(f"Sheet {sheet!r}: filter values on {field!r} can't be empty or contain "
                                 f"'\"' or '\\' yet (no reference for how Desktop writes them)")
@@ -546,7 +546,7 @@ def worksheet_xml(parent, name, spec, ds):
     for ref, level, members in filters:
         f = sub(view, "filter", **{"class": "categorical", "column": ref})
         if len(members) == 1:
-            # One member: a single groupfilter carrying the ui attributes (REF-FILTERS).
+            # One member: a single groupfilter carrying the ui attributes (REF-FILTERS, REF-FILTERS-SINGLE).
             sub(f, "groupfilter", **{"function": "member", "level": level, "member": members[0]}, **ui)
         else:
             # Several members: a union of member groupfilters; ui attributes on the union (REF-FILTERS-CAT).
