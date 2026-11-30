@@ -43,6 +43,7 @@ maintainer can open them; their facts are summarised here and in PRs.
 | **OPEN-M4** | PR #12 output opened correctly in Desktop 2026.2.1 (2026-11-17, built after PR #13): `references/parameters-list/spec.json` rebuilt; switching the Metric Choice control to Profit changed the values in Profit by Category | observation |
 | **OPEN-M2P2** | PR #15 output (`references/legends-size/spec.json` rebuilt) opened correctly in Desktop 2026.2.1 (2026-11-17): the side column shows the SUM(Profit) color legend with the SUM(Sales) size legend below it, neither clipped | observation |
 | **OPEN-M1P2** | PR #7 output (`private/references/filters-categorical/generated.twb`) opened correctly (2026-11-16): side column shows Recent Run, Level (2 values) and the Metric legend, in that order; changing Level updates the chart | observation |
+| **OPEN-M1P3A** | PR #19 output (`private/references/filters-single/generated.twb`) opened in Desktop 2026.2.4 (2026-11-30); the human: "yep! only shows division" (the sheet shows only the Division bar). The dashboard control wasn't separately reported | observation |
 | **OBS** | Other observations from the 2026-11-10 session | observation |
 
 ## Workbook envelope
@@ -133,7 +134,7 @@ move to an outer `union`; string members are written in double quotes (`&quot;` 
 
 Worksheet filter keeping a string dimension to **one** value (REF-FILTERS-SINGLE): the boolean
 shape, no `union`; one `member` groupfilter carrying the ui attributes. The dashboard control is
-unchanged (same zone as for several values):
+unchanged (same zone as for several values). Our output opens with only that value shown (OPEN-M1P3A):
 
 ```xml
 <filter class='categorical' column='[federated.X].[none:LEVEL:nk]'>
